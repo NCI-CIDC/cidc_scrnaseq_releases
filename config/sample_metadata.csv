@@ -1,0 +1,107 @@
+samid,fastq_file_1,fastq_file_2,bam_file,threep_adapter_seq,fivep_adapter_seq,tenx_dir
+#Tissue
+#condition,time,treatment
+########### V2 TEST SAMPLES
+#,SRR24007577,,,,,,,,,,,,,gs://cidc-dev2-scrnaseq-test-data/SRR24007577_1.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/SRR24007577_2.fastq.gz,,,
+#,SRR24007579,,,,,,,,,,,,,gs://cidc-dev2-scrnaseq-test-data/SRR24007579_1.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/SRR24007579_2.fastq.gz,,,
+#,SRR24007581,,,,,,,,,,,,,gs://cidc-dev2-scrnaseq-test-data/SRR24007581_1.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/SRR24007581_2.fastq.gz,,,
+#,SRR24007583,,,,,,,,,,,,,gs://cidc-dev2-scrnaseq-test-data/SRR24007583_1.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/SRR24007583_2.fastq.gz,,,
+#,SRR24007584,,,,,,,,,,,,,gs://cidc-dev2-scrnaseq-test-data/SRR24007584_1.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/SRR24007584_2.fastq.gz,,,
+########### V3 TEST SAMPLES
+#SRR17022240,gs://cidc-dev2-scrnaseq-test-data/SRR17022240_1.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/SRR17022240_2.fastq.gz,,,,,Normal,Pre-treatment,Placebo
+#SRR17022241,gs://cidc-dev2-scrnaseq-test-data/SRR17022241_1.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/SRR17022241_2.fastq.gz,,,,,Tumor,Pre-treatment,DrugA
+#SRR17022242,gs://cidc-dev2-scrnaseq-test-data/SRR17022242_1.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/SRR17022242_2.fastq.gz,,,,,Tumor,Pre-treatment,DrugA
+########### Doublet V2, R1 length 25
+#SRR8281061,gs://cidc-dev2-scrnaseq-test-data/validation/doublet/SRR8281061_1.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/validation/doublet/SRR8281061_2.fastq.gz,,,
+#SRR8281062,gs://cidc-dev2-scrnaseq-test-data/validation/doublet/SRR8281062_1.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/validation/doublet/SRR8281062_2.fastq.gz,,,
+###########  Doublet V2, R1 length 29 and 30
+#SRR8281306,gs://cidc-dev2-scrnaseq-test-data/validation/doublet/SRR8281306_1.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/validation/doublet/SRR8281306_2.fastq.gz,,,
+#SRR8281307,gs://cidc-dev2-scrnaseq-test-data/validation/doublet/SRR8281307_1.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/validation/doublet/SRR8281307_2.fastq.gz,,,
+#SRR8281308,gs://cidc-dev2-scrnaseq-test-data/validation/doublet/SRR8281308_1.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/validation/doublet/SRR8281308_2.fastq.gz,,,
+########### PanglaoDB V2, R1 length 26, Azimuth PBMC, Tabula Sapiens Blood
+#SRR6008930,gs://cidc-dev2-scrnaseq-test-data/validation/panglaodb/SRR6008930_1.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/validation/panglaodb/SRR6008930_2.fastq.gz,,,,
+########### PanglaoDB V2, R1 length 26, Azimuth PBMC, Tabula Sapiens Blood
+#SRR7797511,gs://cidc-dev2-scrnaseq-test-data/validation/panglaodb/SRR7797511_2.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/validation/panglaodb/SRR7797511_3.fastq.gz,,,,
+########### PanglaoDB V2, R1 length 100, Azimuth Pancreas, Tabula Sapiens N/A
+#SRR8318953,gs://cidc-dev2-scrnaseq-test-data/validation/panglaodb/SRR8318953_2.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/validation/panglaodb/SRR8318953_3.fastq.gz,,,,
+SRR8318954,gs://cidc-dev2-scrnaseq-test-data/validation/panglaodb/SRR8318954_2.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/validation/panglaodb/SRR8318954_3.fastq.gz,,,,
+########### 10X V3, R1 length 28
+#pbmc10k,gs://cidc-dev2-scrnaseq-test-data/validation/10x/pbmc_10k_v3_S1_R1.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/validation/10x/pbmc_10k_v3_S1_R2.fastq.gz,,,,
+#pbmc1k,gs://cidc-dev2-scrnaseq-test-data/validation/10x/pbmc_1k_v3_S1_R1.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/validation/10x/pbmc_1k_v3_S1_R2.fastq.gz,,,,
+########### 10X samples with local directory - Batch 1, Azimuth PBMC, Tabula Sapiens Blood
+#Bladder.1.sample.1,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Bladder_1_sample_1,Bladder
+#Blood.1.sample.2,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Blood_1_sample_2,Blood
+#Bone.Marrow.1.sample.3,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Bone_Marrow_1_sample_3,Bone Marrow
+#Eye.1.sample.6,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Eye_1_sample_6,Eye
+#Fat.1.sample.7,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Fat_1_sample_7,Fat
+#Heart.1.sample.9,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Heart_1_sample_9,Heart
+#Kidney.1.sample.11,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Kidney_1_sample_11,Kidney
+#Large.Intestine.1.sample.12,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Large_Intestine_1_sample_12,Large Intestine
+#Liver.1.sample.13,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Liver_1_sample_13,Liver
+#Lung.1.sample.14,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Lung_1_sample_14,Lung
+#Lymph.Node.1.sample.15,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Lymph_Node_1_sample_15,Lymph Node
+#Mammary.1.sample.16,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Mammary_1_sample_16,Mammary
+#Muscle.1.sample.17,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Muscle_1_sample_17,Muscle
+#Pancreas.1.sample.18,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Pancreas_1_sample_18,Pancreas
+#Prostate.1.sample.19,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Prostate_1_sample_19,Prostate
+#Salivary.Gland.1.sample.20,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Salivary_Gland_1_sample_20,Salivary Gland
+#Skin.1.sample.21,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Skin_1_sample_21,Skin
+#Small.Intestine.1.sample.22,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Small_Intestine_1_sample_22,Small Intestine
+#Spleen.1.sample.23,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Spleen_1_sample_23,Spleen
+#Thymus.1.sample.25,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Thymus_1_sample_25,Thymus
+########### 10X samples with local directory - Batch 2, Azimuth PBMC, Tabula Sapiens Blood
+#Thymus.2.sample.25,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Thymus_2_sample_25,Thymus
+#Tongue.1.sample.26,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Tongue_1_sample_26,Tongue
+#Trachea.1.sample.27,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Trachea_1_sample_27,Trachea
+#Uterus.1.sample.28,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Uterus_1_sample_28,Uterus
+#Vasculature.1.sample.29,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Vasculature_1_sample_29,Vasculature
+#endothelial.1.sample.4,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/endothelial_1_sample_4,endothelial
+#epithelial.1.sample.5,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/epithelial_1_sample_5,epithelial
+#immune.1.sample.10,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/immune_1_sample_10,immune
+#stromal.1.sample.24,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/stromal_1_sample_24,stromal
+#Bladder.2.sample.1,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Bladder_2_sample_1,Bladder
+#Blood.2.sample.2,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Blood_2_sample_2,Blood
+#Bone.Marrow.2.sample.3,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Bone_Marrow_2_sample_3,Bone Marrow
+#Eye.2.sample.6,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Eye_2_sample_6,Eye
+#Fat.2.sample.7,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Fat_2_sample_7,Fat
+#Heart.2.sample.9,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Heart_2_sample_9,Heart
+#Kidney.2.sample.11,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Kidney_2_sample_11,Kidney
+#Large.Intestine.2.sample.12,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Large_Intestine_2_sample_12,Large Intestine
+#Liver.2.sample.13,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Liver_2_sample_13,Liver
+#Lung.2.sample.14,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Lung_2_sample_14,Lung
+#Lymph.Node.2.sample.15,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Lymph_Node_2_sample_15,Lymph Node
+########### 10X samples with local directory - Batch 3, Azimuth PBMC, Tabula Sapiens Blood
+#Mammary.2.sample.16,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Mammary_2_sample_16,Mammary
+#Muscle.2.sample.17,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Muscle_2_sample_17,Muscle
+#Pancreas.2.sample.18,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Pancreas_2_sample_18,Pancreas
+#Prostate.2.sample.19,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Prostate_2_sample_19,Prostate
+#Salivary.Gland.2.sample.20,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Salivary_Gland_2_sample_20,Salivary Gland
+#Skin.2.sample.21,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Skin_2_sample_21,Skin
+#Small.Intestine.2.sample.22,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Small_Intestine_2_sample_22,Small Intestine
+#Spleen.2.sample.23,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Spleen_2_sample_23,Spleen
+#Tongue.2.sample.26,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Tongue_2_sample_26,Tongue
+#Trachea.2.sample.27,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Trachea_2_sample_27,Trachea
+#Uterus.2.sample.28,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Uterus_2_sample_28,Uterus
+#Vasculature.2.sample.29,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/Vasculature_2_sample_29,Vasculature
+#endothelial.2.sample.4,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/endothelial_2_sample_4,endothelial
+#epithelial.2.sample.5,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/epithelial_2_sample_5,epithelial
+#immune.2.sample.10,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/immune_2_sample_10,immune
+#stromal.2.sample.24,,,,,,/media/scratch/validation_samples/data/big_test_data2_w_meta/big_test_data/stromal_2_sample_24,stromal
+########### 10X samples with local directory - Doublet, Azimuth PBMC, Tabula Sapiens Blood
+#GSM2560248,,,,,,/media/scratch/validation_samples/data/doublets_GSM2560248,PBMC
+########### 10X samples with local directory - Synthetic dataset, cell cycle scoring FALSE, Azimuth N/A, Tabula Sapiens N/A
+#batch.1,,,,,,/media/scratch/validation_samples/data/synthetic_test_data2/batch_1,batch.1
+#batch.2,,,,,,/media/scratch/validation_samples/data/synthetic_test_data2/batch_2,batch.2
+#batch.3,,,,,,/media/scratch/validation_samples/data/synthetic_test_data2/batch_3,batch.3
+########### PanglaoDB Embryonic kidney cortex, V2, R1 length 27, Azimuth Kidney, Tabula Sapiens N/A
+#SRR6921771,gs://cidc-dev2-scrnaseq-test-data/validation/panglaodb_tissue/SRR6921771_R1_concatenated.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/validation/panglaodb_tissue/SRR6921771_R2_concatenated.fastq.gz,,,,
+############ PanglaoDB Tonsil, V2, R1 length 26, Azimuth Tonsil, Tabula Sapiens N/A
+#SRR7228869,gs://cidc-dev2-scrnaseq-test-data/validation/panglaodb_tissue/SRR7228869_R1_concatenated.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/validation/panglaodb_tissue/SRR7228869_R2_concatenated.fastq.gz,,,,
+############ PanglaoDB Liver, V2, R1 length 26, Azimuth Liver, Tabula Sapiens N/A
+#SRR7276475,gs://cidc-dev2-scrnaseq-test-data/validation/panglaodb_tissue/SRR7276475_R1_concatenated.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/validation/panglaodb_tissue/SRR7276475_R2_concatenated.fastq.gz,,,,
+############ PanglaoDB Lung airway epithelial cells, V2, R1 length 26, Azimuth Lung, Tabula Sapiens N/A
+#SRR7444153,gs://cidc-dev2-scrnaseq-test-data/validation/panglaodb_tissue/SRR7444153_1.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/validation/panglaodb_tissue/SRR7444153_2.fastq.gz,,,,
+############ PanglaoDB PBMC, V2, R1 length 26, Azimuth PBMC, Tabula Sapiens Blood
+#SRR7722942,gs://cidc-dev2-scrnaseq-test-data/validation/panglaodb_tissue/SRR7722942_2.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/validation/panglaodb_tissue/SRR7722942_3.fastq.gz,,,,
+############ PanglaoDB Bone marrow, V2, R1 length 26, Azimuth Bone marrow, Tabula Sapiens Bone marrow
+#SRR7881417,gs://cidc-dev2-scrnaseq-test-data/validation/panglaodb_tissue/SRR7881417_R1_concatenated.fastq.gz,gs://cidc-dev2-scrnaseq-test-data/validation/panglaodb_tissue/SRR7881417_R2_concatenated.fastq.gz,,,,

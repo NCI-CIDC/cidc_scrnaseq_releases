@@ -1,0 +1,221 @@
+## workflow set up
+# working output dir
+predir: '/media/storage/scrnaseq_output'
+# source dir for supporting scripts
+srcdir: '/home/pipeline/cidc_scrnaseq/source'
+# file to write running log
+log_file: '/media/storage/scrnaseq_output/pipeline.log'
+# number of CPU cores dedicated to entire workflow
+ncores: 60
+
+
+## output file paths layout file
+file_layout: 'config/file_layout.yaml'
+
+
+## reference genome download locations file
+reference: 'config/reference_dev.csv'
+
+
+## sample metadata file
+sample_metadata: 'config/sample_metadata.csv'
+
+
+## preprocess options
+quality_trim: '20'
+
+
+## cloud program ['gcloud storage' or 'aws'] and bucket location
+cloud_prog: 'gcloud storage'
+archive_bucket: ''
+
+## Set the pipeline to run the 10X workflow or the STARsolo workflow:
+## "10x": The steps up to and including STARsolo will not be perfomed. The provided 10X directory in
+## the config.yaml will be used to generate the Seurat object.
+## Any option other than "10x" will follow the STARsolo workflow. The FASTQs or BAMs provided will
+## undergo  alignment with STARsolo. THe Seurat object will be generated from the output of STARsolo.
+workflow: 'star' #"10x"
+
+## The number of threads used should be dependent on the amount of memory for the machine type.
+## Refer to https://cloud.google.com/compute/docs/compute-optimized-machines to determine how much memory (GB) for each machine type.
+
+## STAR aligner thread option. STAR requires ~30 GB of RAM to run for each sample
+## If the machine type is c2-standard-60 with 60 vCPUs and 240 memory (GB), 7 samples can be run at the same time (7 samples * 30 GB = 210 GB). The run MUST use less than 240 GB, or it will crash.
+## Therefore, the thread option should be set to 8 as a minimum (7 samples * 8 threads = 56 threads total). Subsequently, there would not be enough threads to start a new alignment run with
+## 8 samples and go over the 240 GB memory limit.
+star: 9
+
+## Amount of threads to use for rule normalization. This process can use up to ~10 GB of RAM for each sample.
+## 12 GB
+normalization_threads: 4
+
+## Amount of threads to use for rule doublet_detection. This process can use up to ~19 GB of RAM for each sample.
+## 24 GB
+doublet_threads: 7
+
+## Seurat cell type annotation with Azimuth reference thread option. This process requires ~6 GB of RAM to run for each sample.
+## 5 GB
+azimuth_threads: 3
+
+## Seurat cell type annotation with Tabula Sapiens reference thread option. This process requires ~15 GB of RAM to run for each sample.
+## 56 GB
+ts_threads: 20
+
+## Amount of threads to use for rule create_custom_ref
+## Generating the custom reference is a memory intensive process. It can use up to ~105 GB of RAM.
+## It is recommended to prevent other processes from running at the same time by setting the cores to the max amount available
+custom_ref_threads: 60
+
+## Seurat cell type annotation with the custom reference thread option. This process can use up to ~34 GB of RAM to run for each sample.
+custom_threads: 10
+
+## Amount of threads to use for the integration step. It is recommended to allocate all cores to this process
+integration_threads: 60
+
+## Barcode whitelist file version for the 10X Chromium Single Cell 3' Gene Expression System
+## Refer to https://kb.10xgenomics.com/hc/en-us/articles/115004506263-What-is-a-barcode-whitelist for more information
+## V2 is currently set as the default if no option is listed
+## 'v2' for 737K-august-2016.txt (Single Cell 3' v2, Single Cell 5' v1 and v2, Single Cell 5' HT v2)
+## 'v3' for 3M-february-2018.txt.gz (Single Cell 3' v3, Single Cell 3' v3.1, Single Cell 3' HT v3.1)
+## 'v4' for 3M-3pgex-may-2023.txt.gz (Single Cell 3' v4)
+version: 'v2' #'v2' for the V2 test samples, 'v3' for the V3 test samples
+
+## Set the option --soloBarcodeReadLength for STARsolo
+barcode_length: '100' #'28' #'26' #'101' for the V2 test samples, '28' for the V3 test samples
+
+qc:
+    ## CreateSeuratObject(): Generate a Seurat object from raw data using the following arguments
+    ## min.cells: Include features detected in at least this many cells. Will subset the counts matrix as well
+    min_cells: 3
+    ## min.features: Include cells where at least this many features are detected
+    min_features: 200
+
+filter:
+    ## Remove HLA and immunoglobin genes (IGH, IGK, IGL) from Seurat object
+    hla_ig: "FALSE"
+    ## Remove mitochondrial genes from Seurat object
+    mt: "FALSE"
+    ## Remove ribosomal genes from Seurat object
+    rb: "FALSE"
+    ## Remove hemoglobin genes from Seurat ojbect
+    hb: "FALSE"
+    ## subset(): subset rows of the Seurat object by the following variables 
+    ## nFeatures_RNA (number of genes detected per cell) minimum
+    nfeature_min: 200
+    ## nFeatures_RNA (number of genes detected per cell) maximum
+    nfeature_max: 6000
+    ## nCount_RNA (number of UMIs per cell) minimum
+    ncount_min: 5
+    ## nCount_RNA (number of UMIs per cell) maximum
+    ncount_max: 60000
+    ## percent.mt (proportion of transcripts mapping to mitochondial genes) maximum
+    mt_max: 15
+
+normalization:
+    ## Perform SCTransform() instead of NormalizeData(), FindVariableFeatures(), and ScaleData()
+    sctransform: "TRUE"
+    ## Perform RunALRA() to impute missing values by using low-rank approximation
+    imputation: "FALSE"
+    ## nfeatures in FindVariableFeatures(): Number of features to select as top variable features;
+    ## only used when selection.method is set to 'dispersion' or 'vst'
+    nfeatures: 2000
+
+doublet_detection:
+    ## Perform doublet detection with DoubletFinder
+    detect: "TRUE"
+    ## Doublet formation rate as a percentage (%). For 10X Genomics, the estimated doublet rate can be
+    ## found in the 10X user guides:
+    ## https://www.10xgenomics.com/support/user-guides/single-cell-gene-expression?menu[productNames]=Single%20Cell%20Gene%20Expression
+    ## For the Chromium Single Cell 3' Reagent Kit v3.1, page 18 of this user guide was used:
+    ## https://cdn.10xgenomics.com/image/upload/v1660261285/support-documents/CG000204_ChromiumNextGEMSingleCell3_v3.1_Rev_D.pdf
+    ## The option "estimate" will estimate the doublet rate based on the number of cells in the dataset
+    ## If a percentage is listed it should not have any quotations around it (7.6 or 3).
+    rate: "estimate" #3.1 #7.6 #"estimate" or a percentage with no quotations (7.6, 3, etc.)
+    ## Remove detected doublets
+    remove_doublet: "TRUE"
+
+cell_cycle_scoring:
+    ## Perform cell cycle scoring with CellCycleScoring function.
+    ## Option to skip was added for synthetic validation samples. This should typically always be set to "TRUE".
+    cell_cycle_score: "TRUE"
+    ## features in RidgePlot(): Cell cycle markers to plot. Four genes must be specified.
+    ## The gene list is from cc.genes.updated.2019 in Seurat (https://satijalab.org/seurat/reference/cc.genes.updated.2019)
+    gene1: "MCM7"
+    gene2: "USP1"
+    gene3: "HMGB2"
+    gene4: "ANP32E"
+
+cell_type_annotation:
+    ## Annotate the sample with Azimuth
+    azimuth: "TRUE"
+    ## Azimuth reference type. Options are listed below.
+    ## adiposeref bonemarrowref fetusref
+    ## heartref humancortexref kidneyref
+    ## lungref mousecortexref pancreasref
+    ## pbmcref tonsilref
+    azimuth_ref: "pancreasref"
+    ## Annotation levels for the Azimuth reference. List all the annotation levels associated
+    ## with the reference type. Refer to https://azimuth.hubmapconsortium.org/references/
+    ## for the specific annotation levels reference type.
+    azimuth_lvl: "annotation.l1"
+
+    ## Annotate the sample with the Tabula Sapiens reference
+    ts: "FALSE"
+    ## Annotation categories for Tabula Sapiens
+    ts_lvl: "cell_ontology_class, free_annotation"
+    ## GCP URI for Tabula Sapiens reference. Reference options are located in the GCP
+    ## bucket gs://cidc-dev2-scrnaseq-reference-v1/Tabula_Sapiens_CellType_References
+    ts_ref: "gs://cidc-dev2-scrnaseq-reference-v1/Tabula_Sapiens_CellType_References/reference_SCT_TS_bone_marrow.rds"
+    #"gs://cidc-dev2-scrnaseq-reference-v1/Tabula_Sapiens_CellType_References/reference_SCT_TS_blood.rds"
+    #"gs://cidc-dev2-scrnaseq-reference-v1/Tabula_Sapiens_CellType_References/reference_SCT_TS_immune.rds"
+
+    ## Annotate the sample with a custom reference
+    custom: "FALSE"
+    ## GCP URI for the custom reference
+    custom_ref: "gs://cidc-dev2-scrnaseq-reference-v1/Custom_CellType_References/TEST_reference_SCT_TS_Bone_Marrow.rds"
+    custom_counts: "gs://cidc-dev2-scrnaseq-reference-v1/custom_celltype_reference/counts.csv"
+    custom_metadata: "gs://cidc-dev2-scrnaseq-reference-v1/custom_celltype_reference/metadata.csv"
+
+annotation_postprocessing:
+    ## Subset the cells Seurat object by cell type
+    subset: "FALSE"
+    ## Options are "azimuth", "ts" (Tabula Sapiens), or "custom". Only one reference type can be used for subsetting
+    ref: "azimuth"
+    ## Specify which annotation level to use for subsetting. Only one annotation level can be used for subsetting
+    lvl: "celltype.l2"
+    ## Identify the cell type to subset. To identify the exact naming convention/format of the cell type, use the links below.
+    ## Azimuth: Use the "App" link listed under the specific  reference at https://azimuth.hubmapconsortium.org/references/
+    ## Tabula Sapiens: Use the "cell_ontology_class" or "free annotation" tabs at "https://cellxgene.cziscience.com/e/53d208b0-2cfd-4366-9866-c3c6114081bc.cxg/
+    ## Example with singular cell type: "CD4 T"
+    ## Example with multiple cell types using comma as separator: "CD4 T, CD8 T, Mono"
+    type: "CD14 Mono"
+    # type: "CD8 t cell, aerythroid progenitor, erythroid progenitor, fake, CD4 t cell"
+
+    ## Filter cells in the Seurat object based on minimum cell type annotation score
+    filter: "FALSE"
+    ## Options are "azimuth", "ts" (Tabula Sapiens), or "custom". Only one reference type can be used for filtering
+    filter_ref: "custom"
+     ## Specify which annotation level to use for filtering. Only one annotation level can be used for filtering
+    filter_lvl: "free_annotation"
+    ## Specify the minimum annotation score below which cells will be filtered out. Range is 0 to 1
+    filter_score: 0.9
+
+integration:
+    ## nfeatures option to set for SelectIntegrationFeatures during the SCTransform integration process
+    nfeatures: 3000
+    ## Use the sample with the most cells as the reference for FindIntegrationAnchors during
+    ## the SCTransform integration process
+    ref: "TRUE"
+    ## Marker genes to plot for the integrated dataset.
+    ## Single marker gene example: "CD3D"
+    ## Multiple marker genes example: "CD3D, CD19, MS4A1, CD79A, CD14, SERPINA1"
+    genes: "CD3D, CD19, MS4A1, CD79A, CD14, SERPINA1"
+    ## Use the cluster markers CSV file for heatmap plotting with the integrated dataset
+    ## Only set this to "TRUE" if an initial run has already created the markers CSV files
+    markers_csv: "FALSE"
+    ## Subset the integrated dataset to include a specified number of cells as defined in subset_size
+    subset: "TRUE"
+    ## Define the number of cells to subset from the integrated dataset
+    subset_size: 50000
+    ## Assay to use for heatmap plotting ("SCT" or "RNA")
+    assay: "SCT"

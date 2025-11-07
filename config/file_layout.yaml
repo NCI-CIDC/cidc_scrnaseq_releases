@@ -1,0 +1,124 @@
+## INITIALIZE
+ref_files:
+    fa: "genome.fa"
+    fai: "genome.fa.fai"
+    gtf: "genes.gtf.gz"
+    bwt: "genome.fa.bwt"
+    size: "genome.size"
+    bw: "hg38.phastCons100way.bw"
+    v2: "737K-august-2016.txt"
+    v3: "3M-february-2018.txt"
+    v4: "3M-3pgex-may-2023.txt"
+    custom_txt: "custom_annot.txt"
+    custom_ref: "custom_reference.rds"
+    
+## INGEST
+input:
+    input_fastq: "{{sample}}_{read}.fastq.gz"
+    input_fastq_1: "{sample}_1.fastq.gz"
+    input_fastq_2: "{sample}_2.fastq.gz"
+    input_bam: "{sample}_input.bam"
+cutadapt:
+    cutadapt_fastq: "{{sample}}_{read}"
+rqual_filter:
+    qfilter_fastq_single: "{{sample}}_{read}_qual.fastq.gz"
+    qfilter_fastq_paired: "{{sample}}_{read}{paired}_qual.fastq.gz"
+
+## MAPPING
+star:
+    bam: "{sample}.Aligned.sortedByCoord.out.bam"
+    index: "{sample}.Aligned.sortedByCoord.out.bam.bai"
+    mtx_filtered: "{sample}.Solo.out/Gene/filtered/matrix.mtx"
+    barcodes_filtered: "{sample}.Solo.out/Gene/filtered/barcodes.tsv"
+    features_filtered: "{sample}.Solo.out/Gene/filtered/features.tsv"
+    mtx_raw: "{sample}.Solo.out/Gene/raw/matrix.mtx"
+    barcodes_raw: "{sample}.Solo.out/Gene/raw/barcodes.tsv"
+    features_raw: "{sample}.Solo.out/Gene/raw/features.tsv"
+
+rseqc:
+    bamqc_txt: "{sample}_bam_qc.txt"
+    bamgc_txt: "{sample}_bam_gc.txt"
+    bamgc_r: "{sample}.GC_plot.r"
+
+fastqc:
+    targz: "{sample}.Aligned.sortedByCoord.out_fastqc.tar.gz"
+
+qc:
+    csv: "additional_metadata.csv"
+    rds: "{sample}.rds"
+    vln: "{sample}_vln_plot.png"
+    scatter: "{sample}_scatter_plot.png"
+    plot: "{sample}_qc_pre_filter_plot.png"
+    ncell: "{sample}_ncell_pre_filter.txt"
+    rds_qc: "{sample}_qc.rds"
+
+filter:
+    vln: "{sample}_vln_plot_filtered.png"
+    scatter: "{sample}_scatter_plot_filtered.png"
+    rds: "{sample}_filtered.rds"
+
+normalization:
+    rds: "{sample}_normalization.rds"
+    plot: "{sample}_variable_feature_plot.png"
+
+dimensionality_reduction:
+    pca: "{sample}_dimplot_pca.png"
+    vizdim: "{sample}_vizdimloadings.png"
+    heatmap: "{sample}_dimheatmap.png"
+    umap: "{sample}_dimplot_umap.png"
+    rds: "{sample}_dimensionality_reduction.rds"
+
+doublet_detection:
+    rds: "{sample}/{sample}_doublet_detection.rds"
+    plot: "{sample}/{sample}_doublet_detection.png"
+    bcmvn: "{sample}/{sample}_bcmvn_distribution.png"
+
+cell_cycle_scoring:
+    ridgeplot: "{sample}_ridgeplot.png"
+    pca: "{sample}_cell_cycle_pca.png"
+    rds: "{sample}_cell_cycle_scoring.rds"
+
+cell_type_annotation:
+    txt_azimuth: "azimuth/{sample}_azimuth.txt"
+    rds_azimuth: "azimuth/{sample}_azimuth.rds"
+    plot_azimuth: "azimuth/{sample}_dimplot_refumap.png"
+    txt_ts: "tabula_sapiens/{sample}_tabula_sapiens.txt"
+    rds_ts: "tabula_sapiens/{sample}_tabula_sapiens.rds"
+    plot_ts: "tabula_sapiens/{sample}_plot_tabula_sapiens.png"
+    txt_custom: "custom/{sample}_custom.txt"
+    rds_custom: "custom/{sample}_custom.rds"
+    plot_custom: "custom/{sample}_plot_custom.png"
+
+annotation_postprocessing:
+    rds: "{sample}_annot_postprocessed.rds"
+    png: "{sample}_annot_filter.png"
+    txt: "{sample}_annot_postprocessed.txt"
+
+clustering:
+    png: "{sample}_umap_clusters.png"
+    rds: "{sample}_clustering.rds"
+
+integration:
+    rds: "integrated.rds"
+    filter: "cell_type_prediction_score_distribution.png"
+    qc: "qc.png"
+    umap: "umap_plots"
+    percent: "percent_plots"
+    umap_split: "split_umap_plots"
+    percent_split: "split_percent_plots"
+    genes: "marker_genes_plots"
+    heatmap: "heatmap_plots"
+    markers_csv: "markers"
+    targz: "integration_plotting.tar.gz"
+
+report:
+    qc: "{sample}_qc_plot.png"
+    heatmap: "{sample}_heatmap_plot.png"
+    azimuth_a: "{sample}_azimuth_dimplot_a.png"
+    azimuth_b: "{sample}_azimuth_dimplot_b.png"
+    ts_a: "{sample}_ts_dimplot_a.png"
+    ts_b: "{sample}_ts_dimplot_b.png"
+    custom_a: "{sample}_custom_dimplot_a.png"
+    custom_b: "{sample}_custom_dimplot_b.png"
+    r: "{sample}_report.R"
+    html: "{sample}_report.html"
